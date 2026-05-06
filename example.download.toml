@@ -1,0 +1,16 @@
+dataset = "reanalysis-era5-pressure-levels"
+target = "download.grib"
+
+[client]
+timeout_seconds = 60
+retry_max = 10
+sleep_max_seconds = 30
+wait_until_complete = true
+
+[request]
+variable = "temperature"
+pressure_level = "1000"
+product_type = "reanalysis"
+date = "2017-12-01/2017-12-31"
+time = "12:00"
+format = "grib"
