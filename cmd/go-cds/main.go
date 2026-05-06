@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	cds "go-cds"
+	cds "github.com/skyviewor/go-cds"
 )
 
 func main() {

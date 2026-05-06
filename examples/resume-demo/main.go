@@ -12,7 +12,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	cds "go-cds"
+	cds "github.com/skyviewor/go-cds"
 )
 
 func main() {

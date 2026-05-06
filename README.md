@@ -13,8 +13,25 @@ Unofficial Go client for the Copernicus Climate Data Store API, modeled after th
 
 ## Install
 
+As a library:
+
 ```bash
-go get go-cds
+go get github.com/skyviewor/go-cds
+```
+
+As a CLI:
+
+```bash
+go install github.com/skyviewor/go-cds/cmd/go-cds@latest
+```
+
+From source:
+
+```bash
+git clone https://github.com/skyviewor/go-cds.git
+cd go-cds
+make build
+./bin/go-cds -config ./example.download.toml
 ```
 
 ## Configure
@@ -37,6 +54,8 @@ The client also accepts the older `UID:APIKEY` format and will automatically cho
 
 ## Usage
 
+Use the SDK when you want to embed CDS downloads into a Go program.
+
 ```go
 package main
 
@@ -44,7 +63,7 @@ import (
 	"context"
 	"log"
 
-	cds "go-cds"
+	cds "github.com/skyviewor/go-cds"
 )
 
 func main() {
@@ -54,12 +73,15 @@ func main() {
 	}
 
 	result, err := client.Retrieve(context.Background(), "reanalysis-era5-pressure-levels", map[string]any{
-		"variable":       "temperature",
-		"pressure_level": "1000",
-		"product_type":   "reanalysis",
-		"date":           "2017-12-01/2017-12-31",
-		"time":           "12:00",
-		"format":         "grib",
+		"variable":        []string{"temperature"},
+		"pressure_level":  []string{"1000"},
+		"product_type":    []string{"reanalysis"},
+		"year":            []string{"2017"},
+		"month":           []string{"12"},
+		"day":             []string{"01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31"},
+		"time":            []string{"12:00"},
+		"data_format":     "grib",
+		"download_format": "unarchived",
 	})
 	if err != nil {
 		log.Fatal(err)
@@ -73,7 +95,10 @@ func main() {
 
 ## Config File + CLI
 
-You can also run downloads without writing Go code.
+Use the CLI when you want to run downloads from a config file without writing Go code.
+
+For new configs, prefer the current CDS request fields such as `year` / `month` / `day` and `data_format`.
+Legacy `cdsapi`-style fields like `date` and `format` are still accepted and converted internally when possible.
 
 Example config: [example.download.toml](/Users/clarmylee/github/cdsapis/go-cds/example.download.toml)
 JSON example: [example.download.json](/Users/clarmylee/github/cdsapis/go-cds/example.download.json)
@@ -88,27 +113,30 @@ retry_max = 10
 sleep_max_seconds = 30
 
 [request]
-variable = "temperature"
-pressure_level = "1000"
-product_type = "reanalysis"
-date = "2017-12-01/2017-12-31"
-time = "12:00"
-format = "grib"
+variable = ["temperature"]
+pressure_level = ["1000"]
+product_type = ["reanalysis"]
+year = ["2017"]
+month = ["12"]
+day = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31"]
+time = ["12:00"]
+data_format = "grib"
+download_format = "unarchived"
 ```
 
 Run it with:
 
 ```bash
-go run ./cmd/go-cds -config ./example.download.toml
+go-cds -config ./example.download.toml
 ```
 
 Or with JSON:
 
 ```bash
-go run ./cmd/go-cds -config ./example.download.json
+go-cds -config ./example.download.json
 ```
 
-You can also build a binary:
+If you are working from a local checkout, you can also build a binary:
 
 ```bash
 go build -o go-cds ./cmd/go-cds
@@ -129,6 +157,12 @@ make test
 make fmt
 make run CONFIG=./example.download.json
 make install
+```
+
+`make install` defaults to `/usr/local/bin`. You can override that:
+
+```bash
+make install PREFIX=~/bin
 ```
 
 ## Resume Demo
@@ -163,4 +197,4 @@ if err != nil {
 ## Notes
 
 - This version supports both CDS Personal Access Tokens and the older `UID:APIKEY` format.
-- The module path is initialized as `go-cds` for local development and can be updated before publishing.
+- The published module path is `github.com/skyviewor/go-cds`.
