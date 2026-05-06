@@ -33,6 +33,14 @@ check: fmt test build
 demo-resume:
 	go run ./examples/resume-demo
 
+.PHONY: install-skill-codex-global
+install-skill-codex-global:
+	go run $(CMD) install-skill codex --mode global
+
+.PHONY: install-skill-claude-global
+install-skill-claude-global:
+	go run $(CMD) install-skill claudecode --mode global
+
 .PHONY: clean
 clean:
 	rm -rf $(BIN)

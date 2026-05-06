@@ -34,6 +34,39 @@ make build
 ./bin/go-cds -config ./example.download.toml
 ```
 
+## Install AI Skill
+
+This project can install bundled AI Skill definitions for Codex and Claude Code.
+
+Global install:
+
+```bash
+go-cds install-skill codex --mode global
+go-cds install-skill claudecode --mode global
+```
+
+From a local checkout:
+
+```bash
+go run ./cmd/go-cds install-skill codex --mode global
+go run ./cmd/go-cds install-skill claudecode --mode global
+```
+
+Project-local install:
+
+```bash
+go-cds install-skill codex --mode local
+go-cds install-skill claudecode --mode local
+```
+
+Reinstall and overwrite an older copy:
+
+```bash
+go-cds install-skill codex --mode global --force
+```
+
+`--mode local` installs into the current project directory. `--mode global` installs into the user's home-directory assistant path such as `~/.agents/skills/...` or `~/.claude/skills/...`.
+
 ## Configure
 
 Create `~/.cdsapirc`:
@@ -157,6 +190,8 @@ make test
 make fmt
 make run CONFIG=./example.download.json
 make install
+make install-skill-codex-global
+make install-skill-claude-global
 ```
 
 `make install` defaults to `/usr/local/bin`. You can override that:
